@@ -298,10 +298,46 @@
   .foot-info a{color:var(--gold-bright);text-decoration:none}
   .foot-copy{margin-top:24px;font-size:10px;letter-spacing:.3em;color:var(--grey);text-transform:uppercase;font-weight:600}
 
+  /* REGISTRATION MODAL */
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;animation:modalFade .3s ease}
+  .modal-overlay.open{display:flex}
+  @keyframes modalFade{from{opacity:0}to{opacity:1}}
+  @keyframes modalSlide{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .modal{background:var(--black-card);border:1px solid var(--line);border-radius:20px;padding:40px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;position:relative;animation:modalSlide .4s ease}
+  .modal-close{position:absolute;top:14px;left:14px;background:transparent;border:1px solid var(--line);color:var(--cream);width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;line-height:1}
+  .modal-close:hover{background:var(--gold);color:var(--black);border-color:var(--gold)}
+  .modal-header{margin-bottom:28px;text-align:center}
+  .modal-header .eyebrow{font-size:11px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;font-weight:800;margin-bottom:10px}
+  .modal-title{font-size:32px;font-weight:900;color:var(--cream);margin-bottom:8px;letter-spacing:-.02em;line-height:1.2}
+  .modal-title em{font-style:italic;color:var(--gold-bright);font-family:Georgia,serif}
+  .modal-sub{font-size:14px;color:var(--cream-soft)}
+  .reg-form{display:flex;flex-direction:column;gap:16px}
+  .form-row{display:flex;flex-direction:column;gap:6px}
+  .form-row label{font-size:11px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;font-weight:700}
+  .form-row input,.form-row select,.form-row textarea{background:var(--black-soft);border:1px solid var(--line);color:var(--cream);padding:14px 16px;border-radius:10px;font-family:'Heebo',sans-serif;font-size:14px;font-weight:500;direction:rtl;transition:all .2s;width:100%}
+  .form-row input:focus,.form-row select:focus,.form-row textarea:focus{outline:none;border-color:var(--gold);background:#0e0e0e}
+  .form-row textarea{resize:vertical;min-height:80px;font-family:'Heebo',sans-serif}
+  .form-submit{margin-top:8px;padding:16px;background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:var(--black);border:none;border-radius:100px;font-family:'Heebo',sans-serif;font-size:13px;letter-spacing:.25em;font-weight:800;text-transform:uppercase;cursor:pointer;text-decoration:none;display:block;text-align:center;transition:transform .2s;width:100%}
+  .form-submit:hover{transform:translateY(-2px)}
+  .form-submit:disabled{opacity:.6;cursor:wait;transform:none}
+  .modal-success{text-align:center;padding:20px 0}
+  .success-icon{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:var(--black);font-size:36px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;line-height:1}
+  .modal-success h3{font-size:24px;color:var(--cream);margin-bottom:10px;font-weight:800}
+  .modal-success p{font-size:14px;color:var(--cream-soft);margin-bottom:24px}
+  @media(max-width:640px){.modal{padding:30px 22px}.modal-title{font-size:26px}}
 
 </style>
 </head>
 <body>
+
+<!-- NETLIFY FORM DETECTION (hidden, required for build-time detection) -->
+<form name="registration" netlify netlify-honeypot="bot-field" hidden>
+  <input type="text" name="full-name" />
+  <input type="tel" name="phone" />
+  <input type="email" name="email" />
+  <select name="track"><option></option></select>
+  <textarea name="notes"></textarea>
+</form>
 
 <!-- HEADER -->
 <header class="header">
@@ -560,7 +596,7 @@
           <li>כיבוד וחוויה מלאה</li>
           <li>נטוורקינג עם הענף</li>
         </ul>
-        <a href="https://wa.me/972523983394?text=היי,%20מעוניין%20להציב%20דוכן%20באירוע%2030.04" target="_blank" class="track-btn">הרשמה לדוכן ←</a>
+        <a href="#" data-track="דוכן" class="track-btn track-open">הרשמה לדוכן ←</a>
       </div>
       <div class="track featured">
         <div class="track-badge">פופולרי</div>
@@ -577,7 +613,7 @@
           <li>צילום מקצועי של המיצב</li>
           <li>היכרות אישית עם מפיקים</li>
         </ul>
-        <a href="https://wa.me/972523983394?text=היי,%20מעוניין%20להציג%20אטרקציה%20באירוע%2030.04" target="_blank" class="track-btn">הרשמה כאטרקציה ←</a>
+        <a href="#" data-track="אטרקציה" class="track-btn track-open">הרשמה כאטרקציה ←</a>
       </div>
       <div class="track">
         <div class="track-num">03 · אורח</div>
@@ -593,7 +629,7 @@
           <li>נטוורקינג עם הענף</li>
           <li>למפיקים, HR, ועדים</li>
         </ul>
-        <a href="https://wa.me/972523983394?text=היי,%20אשמח%20לאשר%20הגעה%20כאורח%20לאירוע%2030.04" target="_blank" class="track-btn">אישור הגעה ←</a>
+        <a href="#" data-track="אורח" class="track-btn track-open">אישור הגעה ←</a>
       </div>
     </div>
   </div>
@@ -648,6 +684,54 @@
   <div class="foot-copy">© 2026 MIDBAR · מבוטח ומורשה</div>
 </footer>
 
+<!-- REGISTRATION MODAL -->
+<div class="modal-overlay" id="regModal" role="dialog" aria-modal="true" aria-labelledby="regModalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="סגור">×</button>
+    <div class="modal-header">
+      <div class="eyebrow">הרשמה לאירוע · 30.04.2026</div>
+      <h3 class="modal-title" id="regModalTitle">בואו <em>נכיר.</em></h3>
+      <p class="modal-sub">מלאו את הפרטים ונחזור אליכם בהקדם.</p>
+    </div>
+    <form class="reg-form" id="regForm" name="registration" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="registration">
+      <p hidden><label>אל תמלאו: <input name="bot-field"></label></p>
+      <div class="form-row">
+        <label for="rf-name">שם מלא *</label>
+        <input id="rf-name" type="text" name="full-name" required autocomplete="name">
+      </div>
+      <div class="form-row">
+        <label for="rf-phone">טלפון *</label>
+        <input id="rf-phone" type="tel" name="phone" required autocomplete="tel" inputmode="tel" pattern="[0-9\-\+\s]{9,}">
+      </div>
+      <div class="form-row">
+        <label for="rf-email">אימייל</label>
+        <input id="rf-email" type="email" name="email" autocomplete="email">
+      </div>
+      <div class="form-row">
+        <label for="rf-track">מסלול *</label>
+        <select id="rf-track" name="track" required>
+          <option value="">בחרו מסלול</option>
+          <option value="דוכן">דוכן מכירה (₪70)</option>
+          <option value="אטרקציה">אטרקציה / טעימה (חינם)</option>
+          <option value="אורח">אורח / אישור הגעה</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="rf-notes">הערות</label>
+        <textarea id="rf-notes" name="notes" rows="3" placeholder="ספרו לנו קצת עליכם / על המוצר"></textarea>
+      </div>
+      <button type="submit" class="form-submit" id="regSubmit">שליחה ←</button>
+    </form>
+    <div class="modal-success" id="modalSuccess" hidden>
+      <div class="success-icon">✓</div>
+      <h3>נרשמת בהצלחה</h3>
+      <p>קיבלנו את הפרטים. נחזור אליכם בקרוב.<br>רוצים לדבר עכשיו?</p>
+      <a href="https://wa.me/972523983394" class="form-submit" id="waLink" target="_blank" rel="noopener">המשך ל-WhatsApp ←</a>
+    </div>
+  </div>
+</div>
+
 <script>
   const target=new Date('2026-04-30T16:00:00+03:00').getTime();
   function tick(){
@@ -659,7 +743,62 @@
     document.getElementById('secs').textContent=String(Math.floor((d%60000)/1000)).padStart(2,'0');
   }
   tick();setInterval(tick,1000);
-  
+
+  // REGISTRATION MODAL
+  const regModal=document.getElementById('regModal');
+  const regForm=document.getElementById('regForm');
+  const modalSuccess=document.getElementById('modalSuccess');
+  const trackSelect=document.getElementById('rf-track');
+  const waLink=document.getElementById('waLink');
+  const submitBtn=document.getElementById('regSubmit');
+
+  function openRegModal(track){
+    if(track) trackSelect.value=track;
+    regForm.hidden=false;
+    modalSuccess.hidden=true;
+    regModal.classList.add('open');
+    document.body.style.overflow='hidden';
+    setTimeout(()=>document.getElementById('rf-name').focus(),100);
+  }
+  function closeRegModal(){
+    regModal.classList.remove('open');
+    document.body.style.overflow='';
+  }
+
+  document.querySelectorAll('.track-open').forEach(btn=>{
+    btn.addEventListener('click',e=>{e.preventDefault();openRegModal(btn.dataset.track)});
+  });
+  document.getElementById('modalClose').addEventListener('click',closeRegModal);
+  regModal.addEventListener('click',e=>{if(e.target===regModal) closeRegModal()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&regModal.classList.contains('open')) closeRegModal()});
+
+  regForm.addEventListener('submit',async e=>{
+    e.preventDefault();
+    submitBtn.disabled=true;
+    const originalText=submitBtn.textContent;
+    submitBtn.textContent='שולח...';
+    const formData=new FormData(regForm);
+    try{
+      const res=await fetch('/',{
+        method:'POST',
+        headers:{'Content-Type':'application/x-www-form-urlencoded'},
+        body:new URLSearchParams(formData).toString()
+      });
+      if(!res.ok) throw new Error('Network error');
+      const name=formData.get('full-name')||'';
+      const track=formData.get('track')||'';
+      const msg=`היי, נרשמתי לאירוע MIDBAR 30.04 - מסלול ${track} - ${name}`;
+      waLink.href=`https://wa.me/972523983394?text=${encodeURIComponent(msg)}`;
+      regForm.hidden=true;
+      modalSuccess.hidden=false;
+      regForm.reset();
+    }catch(err){
+      alert('הייתה שגיאה בשליחה. נסו שוב או צרו קשר ב-WhatsApp.');
+    }finally{
+      submitBtn.disabled=false;
+      submitBtn.textContent=originalText;
+    }
+  });
 </script>
 </body>
 </html>
