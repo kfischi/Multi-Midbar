@@ -298,6 +298,28 @@
   .foot-info a{color:var(--gold-bright);text-decoration:none}
   .foot-copy{margin-top:24px;font-size:10px;letter-spacing:.3em;color:var(--grey);text-transform:uppercase;font-weight:600}
 
+  /* REGISTRATION MODAL */
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;animation:fadeIn .3s ease}
+  .modal-overlay.active{display:flex}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .modal{background:linear-gradient(180deg,#0f0f0f 0%,#1a1a1a 100%);border:1px solid var(--gold);border-radius:20px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;padding:36px 30px;position:relative;box-shadow:0 30px 80px rgba(212,175,55,.3),0 0 0 1px rgba(212,175,55,.2)}
+  .modal-close{position:absolute;top:14px;left:14px;background:transparent;border:1px solid var(--line);color:var(--cream);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all .25s}
+  .modal-close:hover{background:var(--gold);color:var(--black);border-color:var(--gold)}
+  .modal-eyebrow{font-size:10px;letter-spacing:.5em;color:var(--gold);text-transform:uppercase;font-weight:700;margin-bottom:10px;text-align:center}
+  .modal-title{font-size:26px;font-weight:800;color:var(--cream);margin-bottom:6px;text-align:center;letter-spacing:.02em}
+  .modal-title em{color:var(--gold-bright);font-style:normal}
+  .modal-sub{font-size:13px;color:var(--cream-soft);text-align:center;margin-bottom:26px;font-weight:500;line-height:1.6}
+  .modal-form{display:flex;flex-direction:column;gap:14px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-size:11px;letter-spacing:.25em;color:var(--gold);text-transform:uppercase;font-weight:700}
+  .field input,.field textarea,.field select{background:rgba(0,0,0,.4);border:1px solid var(--line);color:var(--cream);padding:12px 14px;border-radius:10px;font-size:14px;font-family:inherit;font-weight:500;outline:none;transition:border-color .25s,background .25s;direction:rtl}
+  .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold);background:rgba(0,0,0,.6)}
+  .field textarea{resize:vertical;min-height:70px;max-height:160px}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:480px){.field-row{grid-template-columns:1fr}}
+  .modal-submit{margin-top:8px;padding:15px 24px;background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:var(--black);border:none;border-radius:100px;font-size:12px;letter-spacing:.25em;text-transform:uppercase;font-weight:800;cursor:pointer;transition:transform .25s,box-shadow .25s;font-family:inherit}
+  .modal-submit:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(212,175,55,.5)}
+  .modal-note{font-size:11px;color:var(--grey);text-align:center;margin-top:10px;line-height:1.6}
 
 </style>
 </head>
@@ -560,7 +582,7 @@
           <li>כיבוד וחוויה מלאה</li>
           <li>נטוורקינג עם הענף</li>
         </ul>
-        <a href="https://wa.me/972523983394?text=היי,%20מעוניין%20להציב%20דוכן%20באירוע%2030.04" target="_blank" class="track-btn">הרשמה לדוכן ←</a>
+        <a href="#" onclick="openRegister('vendor');return false" class="track-btn">הרשמה לדוכן ←</a>
       </div>
       <div class="track featured">
         <div class="track-badge">פופולרי</div>
@@ -577,7 +599,7 @@
           <li>צילום מקצועי של המיצב</li>
           <li>היכרות אישית עם מפיקים</li>
         </ul>
-        <a href="https://wa.me/972523983394?text=היי,%20מעוניין%20להציג%20אטרקציה%20באירוע%2030.04" target="_blank" class="track-btn">הרשמה כאטרקציה ←</a>
+        <a href="#" onclick="openRegister('attraction');return false" class="track-btn">הרשמה כאטרקציה ←</a>
       </div>
       <div class="track">
         <div class="track-num">03 · אורח</div>
@@ -593,7 +615,7 @@
           <li>נטוורקינג עם הענף</li>
           <li>למפיקים, HR, ועדים</li>
         </ul>
-        <a href="https://wa.me/972523983394?text=היי,%20אשמח%20לאשר%20הגעה%20כאורח%20לאירוע%2030.04" target="_blank" class="track-btn">אישור הגעה ←</a>
+        <a href="#" onclick="openRegister('guest');return false" class="track-btn">אישור הגעה ←</a>
       </div>
     </div>
   </div>
@@ -648,7 +670,49 @@
   <div class="foot-copy">© 2026 MIDBAR · מבוטח ומורשה</div>
 </footer>
 
+<!-- REGISTRATION MODAL -->
+<div class="modal-overlay" id="registerModal" onclick="if(event.target===this)closeRegister()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" type="button" onclick="closeRegister()" aria-label="סגור">×</button>
+    <div class="modal-eyebrow" id="modalEyebrow">הרשמה</div>
+    <h3 class="modal-title" id="modalTitle">פרטי <em>הרשמה</em></h3>
+    <p class="modal-sub" id="modalSub">השאירו פרטים והם יישלחו לוואטסאפ של ערדית.</p>
+    <form class="modal-form" id="registerForm" onsubmit="submitRegister(event)">
+      <input type="hidden" id="trackType" value="">
+      <div class="field">
+        <label for="fullName">שם מלא *</label>
+        <input type="text" id="fullName" name="fullName" required autocomplete="name" placeholder="ישראל ישראלי">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="phone">טלפון *</label>
+          <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="050-1234567" pattern="[0-9\-+\s()]{7,20}">
+        </div>
+        <div class="field">
+          <label for="email">מייל</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="name@example.com">
+        </div>
+      </div>
+      <div class="field" id="businessField">
+        <label for="business">שם העסק / התחום</label>
+        <input type="text" id="business" name="business" placeholder="לדוגמה: קייטרינג / קוסמטיקה">
+      </div>
+      <div class="field" id="guestsField" style="display:none">
+        <label for="guests">מספר מוזמנים</label>
+        <input type="number" id="guests" name="guests" min="1" max="20" value="1">
+      </div>
+      <div class="field">
+        <label for="notes">הערות</label>
+        <textarea id="notes" name="notes" placeholder="כל מה שחשוב שנדע מראש"></textarea>
+      </div>
+      <button type="submit" class="modal-submit">שליחה לוואטסאפ ←</button>
+      <p class="modal-note">בלחיצה על שליחה ייפתח וואטסאפ עם הודעה מוכנה הכוללת את הפרטים. רק לחצו "שלח" בוואטסאפ ונחזור אליכם.</p>
+    </form>
+  </div>
+</div>
+
 <script>
+  // Countdown
   const target=new Date('2026-04-30T16:00:00+03:00').getTime();
   function tick(){
     const d=target-Date.now();
@@ -659,7 +723,66 @@
     document.getElementById('secs').textContent=String(Math.floor((d%60000)/1000)).padStart(2,'0');
   }
   tick();setInterval(tick,1000);
-  
+
+  // Registration modal
+  const WHATSAPP_NUMBER='972523983394';
+  const TRACKS={
+    vendor:{eyebrow:'מסלול 01 · דוכן',title:'הרשמה ל<em>דוכן מכירה</em>',sub:'דמי השתתפות ₪70 · דוכן במיקום מרכזי',label:'דוכן מכירה',showBusiness:true,showGuests:false},
+    attraction:{eyebrow:'מסלול 02 · אטרקציה',title:'הרשמה כ<em>אטרקציה</em>',sub:'חינם · בתמורה להדגמה / טעימה / הופעה',label:'אטרקציה / טעימה',showBusiness:true,showGuests:false},
+    guest:{eyebrow:'מסלול 03 · אורח',title:'אישור <em>הגעה</em>',sub:'כניסה חינם בהזמנה בלבד · מקומות מוגבלים',label:'אורח',showBusiness:false,showGuests:true}
+  };
+
+  function openRegister(type){
+    const cfg=TRACKS[type];
+    if(!cfg)return;
+    document.getElementById('trackType').value=type;
+    document.getElementById('modalEyebrow').textContent=cfg.eyebrow;
+    document.getElementById('modalTitle').innerHTML=cfg.title;
+    document.getElementById('modalSub').textContent=cfg.sub;
+    document.getElementById('businessField').style.display=cfg.showBusiness?'flex':'none';
+    document.getElementById('guestsField').style.display=cfg.showGuests?'flex':'none';
+    document.getElementById('registerModal').classList.add('active');
+    document.body.style.overflow='hidden';
+    setTimeout(()=>document.getElementById('fullName').focus(),100);
+  }
+
+  function closeRegister(){
+    document.getElementById('registerModal').classList.remove('active');
+    document.body.style.overflow='';
+  }
+
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape')closeRegister();
+  });
+
+  function submitRegister(e){
+    e.preventDefault();
+    const type=document.getElementById('trackType').value;
+    const cfg=TRACKS[type]||{label:'הרשמה'};
+    const name=document.getElementById('fullName').value.trim();
+    const phone=document.getElementById('phone').value.trim();
+    const email=document.getElementById('email').value.trim();
+    const business=document.getElementById('business').value.trim();
+    const guests=document.getElementById('guests').value.trim();
+    const notes=document.getElementById('notes').value.trim();
+
+    const lines=[
+      'היי, אני רוצה להירשם לאירוע MIDBAR · 30.04',
+      '',
+      '◆ מסלול: '+cfg.label,
+      '◆ שם: '+name,
+      '◆ טלפון: '+phone
+    ];
+    if(email)lines.push('◆ מייל: '+email);
+    if(cfg.showBusiness&&business)lines.push('◆ עסק / תחום: '+business);
+    if(cfg.showGuests&&guests)lines.push('◆ מספר מוזמנים: '+guests);
+    if(notes)lines.push('◆ הערות: '+notes);
+
+    const url='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(lines.join('\n'));
+    window.open(url,'_blank');
+    closeRegister();
+    e.target.reset();
+  }
 </script>
 </body>
 </html>
